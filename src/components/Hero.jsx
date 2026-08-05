@@ -1,4 +1,4 @@
-import { FileText, Phone } from 'lucide-react'
+import { Hammer, Phone } from 'lucide-react'
 
 import { company, hero } from '../data/siteContent'
 import { Button } from './Button'
@@ -22,15 +22,15 @@ export function Hero() {
             {hero.eyebrow}
           </p>
           <h1 className="text-balance font-display text-5xl font-black uppercase leading-[0.92] sm:text-6xl lg:text-8xl">
-            Strong frames.
-            <span className="mt-2 block text-brand-red">Solid futures.</span>
+            Strong frames 
+            <span className="mt-2 block text-brand-red">Solid futures</span>
           </h1>
           <div className="mt-6 h-1 w-32 bg-brand-red" />
           <p className="mt-6 max-w-xl text-pretty text-base leading-7 text-zinc-100 sm:text-lg">
             {hero.description}
           </p>
-          <div className="mt-8 grid gap-3 sm:flex">
-            <Button href="#contacto" Icon={FileText}>
+          <div className="mt-8 flex flex-wrap gap-2 sm:gap-3">
+            <Button href="/contacto" Icon={Hammer}>
               Request a quote
             </Button>
             <Button href={`tel:${company.phone.replace(/\D/g, '')}`} Icon={Phone} variant="secondary">
