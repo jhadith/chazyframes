@@ -1,22 +1,29 @@
-import { CtaBand } from './components/CtaBand'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
-import { Hero } from './components/Hero'
-import { Projects } from './components/Projects'
-import { Services } from './components/Services'
-import { WhyChoose } from './components/WhyChoose'
+import { AboutPage } from './pages/AboutPage'
+import { ContactPage } from './pages/ContactPage'
+import { HomePage } from './pages/HomePage'
+import { ProjectsPage } from './pages/ProjectsPage'
+import { ServicesPage } from './pages/ServicesPage'
 
 function App() {
   return (
-    <main className="min-h-screen bg-zinc-950">
-      <Header />
-      <Hero />
-      <Services />
-      <WhyChoose />
-      <Projects />
-      <CtaBand />
-      <Footer />
-    </main>
+    <BrowserRouter>
+      <main className="min-h-screen bg-zinc-950">
+        <Header />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/servicios" element={<ServicesPage />} />
+          <Route path="/proyectos" element={<ProjectsPage />} />
+          <Route path="/nosotros" element={<AboutPage />} />
+          <Route path="/contacto" element={<ContactPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+        <Footer />
+      </main>
+    </BrowserRouter>
   )
 }
 

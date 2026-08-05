@@ -1,4 +1,5 @@
 import { Menu, Phone } from 'lucide-react'
+import { NavLink } from 'react-router-dom'
 
 import { company, navigation } from '../data/siteContent'
 
@@ -6,7 +7,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-zinc-950/95 text-white backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-        <a className="flex items-center gap-3" href="#inicio" aria-label="Crazy Framers home">
+        <NavLink className="flex items-center gap-3" to="/" aria-label="Crazy Framers home">
           <span className="grid h-12 w-12 place-items-center border-2 border-brand-red bg-zinc-900 font-display text-xl font-black text-white shadow-red">
             CF
           </span>
@@ -21,17 +22,19 @@ export function Header() {
               {company.tagline}
             </span>
           </span>
-        </a>
+        </NavLink>
 
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Main navigation">
           {navigation.map((item) => (
-            <a
-              className="text-sm font-black uppercase tracking-wide text-zinc-200 transition hover:text-brand-red"
-              href={item.href}
+            <NavLink
+              className={({ isActive }) =>
+                `text-sm font-black uppercase tracking-wide transition ${isActive ? 'text-brand-red' : 'text-zinc-200 hover:text-brand-red'}`
+              }
+              to={item.href}
               key={item.href}
             >
               {item.label}
-            </a>
+            </NavLink>
           ))}
         </nav>
 
