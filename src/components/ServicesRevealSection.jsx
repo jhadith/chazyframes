@@ -37,7 +37,7 @@ export function ServicesRevealSection() {
           }`}
         >
           
-          <h2 className="mt-3 font-display text-4xl font-black uppercase leading-none sm:text-[2.8rem]">
+          <h2 className="mt-3 font-display text-4xl font-white uppercase leading-none sm:text-[2.8rem]">
             Our services
           </h2>
         </div>
