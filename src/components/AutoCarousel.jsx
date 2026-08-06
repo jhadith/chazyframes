@@ -6,7 +6,7 @@ const localImages = [
   '/src/assets/casa.jpeg',
   '/src/assets/casareconstruccion.jpeg',
   '/src/assets/construccion.jpeg',
-  '/src/assets/formato.jpeg',
+  '/src/assets/formato.webp',
   '/src/assets/hero.png',
   images.hero,
   ...images.projects,
@@ -26,15 +26,15 @@ export function AutoCarousel() {
     return () => window.clearInterval(timer)
   }, [])
 
-  const trackStyle = {
-    transform: `translateX(-${activeIndex * (100 / visibleCount)}%)`,
-  }
-
   return (
     <div className="relative mt-10 overflow-hidden bg-zinc-950">
-      <div className="flex transition-transform duration-[1200ms] ease-in-out" style={trackStyle}>
+      <div className="flex">
         {slides.map((src, index) => (
-          <div className="w-full shrink-0 sm:w-1/2 lg:w-1/5" key={`${src}-${index}`}>
+          <div 
+            className="w-full shrink-0 sm:w-1/2 lg:w-1/5 transition-transform duration-[1200ms] ease-in-out" 
+            style={{ transform: `translateX(-${activeIndex * 100}%)` }}
+            key={`${src}-${index}`}
+          >
             <img
               className="h-[280px] w-full object-cover sm:h-[320px] lg:h-[380px]"
               src={src}

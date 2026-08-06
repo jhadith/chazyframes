@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
+import { ScrollToTop } from './components/ScrollToTop'
 import { AboutPage } from './pages/AboutPage'
 import { ContactPage } from './pages/ContactPage'
 import { HomePage } from './pages/HomePage'
@@ -11,6 +12,7 @@ import { ServicesPage } from './pages/ServicesPage'
 function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <main className="min-h-screen bg-zinc-950">
         <Header />
         <Routes>

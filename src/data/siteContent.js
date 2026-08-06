@@ -26,45 +26,45 @@ export const company = {
 }
 
 export const navigation = [
-  { label: 'Inicio', href: '/' },
-  { label: 'Servicios', href: '/servicios' },
-  { label: 'Proyectos', href: '/proyectos' },
-  { label: 'Nosotros', href: '/nosotros' },
-  { label: 'Contacto', href: '/contacto' },
+  { label: 'Home', href: '/' },
+  { label: 'Services', href: '/servicios' },
+  { label: 'Our Work', href: '/proyectos' },
+  { label: 'About Us', href: '/nosotros' },
+  { label: 'Contact', href: '/contacto' },
 ]
 
 export const hero = {
   eyebrow: 'Residential & commercial framing',
   title: 'Strong frames. Solid futures.',
   description:
-    'Servicios profesionales de framing para proyectos residenciales y comerciales, construidos con precision, oficio y un equipo que cuida cada detalle.',
+    'Professional framing services for residential and commercial projects. Built with precision, experience, and a team that cares about every detail.',
   image: images.hero,
 }
 
 export const services = [
   {
     title: 'New Construction',
-    description: 'Framing completo para casas, garajes, patios, decks y nuevas estructuras.',
+    description: 'Complete framing for homes, garages, patios, decks and new structures.',
     Icon: Home,
   },
   {
     title: 'Additions & Remodels',
-    description: 'Ampliaciones, segundos pisos y ajustes estructurales para crecer con orden.',
+    description: 'Additions, second stories, and structural framing to expand properly.',
     Icon: Building2,
   },
   {
     title: 'Roof Framing',
-    description: 'Estructuras de techo firmes, listas para resistir clima, carga y tiempo.',
+    description: 'Solid roof framing, ready to withstand weather, load, and time.',
     Icon: HardHat,
   },
   {
     title: 'Fence & Porches',
-    description: 'Porches, cercas y estructuras exteriores con materiales confiables.',
+    description: 'Porches, fences and outdoor structures built with reliable materials.',
     Icon: Hammer,
   },
   {
     title: 'Repairs & Replacement',
-    description: 'Reparaciones, reemplazos y mejoras con acabado limpio y seguro.',
+    description: 'Repairs, replacements, and upgrades with a clean and safe finish.',
     Icon: Wrench,
   },
 ]
@@ -72,27 +72,27 @@ export const services = [
 export const benefits = [
   {
     title: 'Experienced Team',
-    description: 'Equipo con anos de experiencia en obra residencial y comercial.',
+    description: 'Team with years of experience in residential and commercial framing.',
     Icon: UsersRound,
   },
   {
     title: 'Quality Materials',
-    description: 'Seleccionamos materiales durables para estructuras mas fuertes.',
+    description: 'We select durable materials for stronger structures.',
     Icon: BadgeCheck,
   },
   {
     title: 'On Time & Budget',
-    description: 'Planificacion clara para cumplir tiempos, costos y expectativas.',
+    description: 'Clear planning to meet time, budget, and expectations.',
     Icon: Clock3,
   },
   {
     title: 'Licensed & Insured',
-    description: 'Trabajo protegido, responsable y alineado con estandares de obra.',
+    description: 'Protected, responsible work aligned with construction standards.',
     Icon: ShieldCheck,
   },
   {
     title: 'Customer Satisfaction',
-    description: 'Comunicacion directa y resultados que el cliente puede recomendar.',
+    description: 'Direct communication and results that clients can recommend.',
     Icon: ThumbsUp,
   },
 ]

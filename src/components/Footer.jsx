@@ -19,20 +19,9 @@ export function Footer() {
             </div>
           </div>
           <p className="mt-5 max-w-sm text-sm leading-6 text-zinc-400">
-            Framing profesional para proyectos residenciales y comerciales. Built strong. Built right.
+            Professional framing for residential and commercial projects. Built strong. Built right.
           </p>
-          <div className="mt-5 flex gap-3">
-            {[Globe2, Camera].map((Icon, index) => (
-              <a
-                aria-label={index === 0 ? 'Facebook' : 'Instagram'}
-                className="grid h-10 w-10 place-items-center bg-brand-red text-white transition hover:bg-red-700"
-                href="#contacto"
-                key={index}
-              >
-                <Icon className="h-5 w-5" />
-              </a>
-            ))}
-          </div>
+
         </div>
 
         <FooterColumn title="Quick links">

@@ -1,20 +1,23 @@
 import { useEffect, useRef, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 
 import { services } from '../data/siteContent'
 
 const images = [
-  '/src/assets/newcontruction.jpg',
-  '/src/assets/remodels.jpg',
-  '/src/assets/roofframing.jpg',
-  '/src/assets/porche.jpg',
-  '/src/assets/repairs.jpg',
+  '/src/assets/newcontruction.webp',
+  '/src/assets/remodels.webp',
+  '/src/assets/roofframing.webp',
+  '/src/assets/porche.webp',
+  '/src/assets/repairs.webp',
 ]
 
 export function ServiceShowcase() {
   const [visibleItems, setVisibleItems] = useState([])
   const itemRefs = useRef([])
+  const { pathname } = useLocation()
 
   useEffect(() => {
+    setVisibleItems([]) // SPA reset
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -27,10 +30,12 @@ export function ServiceShowcase() {
       { threshold: 0.2 },
     )
 
-    itemRefs.current.forEach((node) => observer.observe(node))
+    itemRefs.current.forEach((node) => {
+      if (node) observer.observe(node)
+    })
 
     return () => observer.disconnect()
-  }, [])
+  }, [pathname])
 
   return (
     <div className="mt-12 space-y-8">
@@ -40,12 +45,13 @@ export function ServiceShowcase() {
 
         return (
           <article
+            id={title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')}
             key={title}
             data-index={index}
             ref={(node) => {
               itemRefs.current[index] = node
             }}
-            className="overflow-hidden border border-white/10 bg-zinc-900/80"
+            className="scroll-mt-32 overflow-hidden border border-zinc-800 bg-zinc-900"
           >
             <div className="grid items-center gap-0 lg:grid-cols-[0.6fr_0.4fr]">
               <div
