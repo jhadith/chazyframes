@@ -31,12 +31,7 @@
 
 @layer utilities {
   .bg-texture {
-    background-image:
-      linear-gradient(135deg, rgb(255 255 255 / 0.04) 25%, transparent 25%),
-      linear-gradient(225deg, rgb(255 255 255 / 0.04) 25%, transparent 25%);
-    background-position:
-      0 0,
-      10px 10px;
-    background-size: 20px 20px;
+    background-color: #09090b;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='103.923' viewBox='0 0 60 103.923' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.015' fill-rule='evenodd'%3E%3Cpath d='M30 17.32l25-14.43V-26l-25-14.43L0-26v28.87L25 17.32V46.18L0 60.62V89.48L25 103.92V132.8l25 14.43v-28.87l-25-14.43V75.05l25-14.43V31.75L30 17.32zm0-5.77l20-11.55V-20.2l-20-11.55l-20 11.55v20.2l20 11.55V35.6l-20 11.54v20.2l20 11.55l20-11.55v-20.2L30 35.6V11.55zM10 23.09l-10-5.77V-2.88L10 2.88v20.2zM60 23.09l-10-5.77V-2.88l10 5.76v20.2zm0 57.74l-10-5.77V54.85l10 5.77v20.2zM10 80.83l-10-5.77V54.85l10 5.77v20.2z'/%3E%3C/g%3E%3C/svg%3E");
   }
 }

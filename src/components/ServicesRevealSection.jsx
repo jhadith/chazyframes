@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 
 import { services } from '../data/siteContent'
 
 export function ServicesRevealSection() {
   const [isVisible, setIsVisible] = useState(false)
   const sectionRef = useRef(null)
+  const { pathname } = useLocation()
 
   useEffect(() => {
+    setIsVisible(false) // Reset animation
     const node = sectionRef.current
 
     if (!node) {
@@ -20,16 +23,21 @@ export function ServicesRevealSection() {
           observer.disconnect()
         }
       },
-      { threshold: 0.2 },
+      { threshold: 0.3 },
     )
 
-    observer.observe(node)
+    const timeoutId = setTimeout(() => {
+      if (node) observer.observe(node)
+    }, 600)
 
-    return () => observer.disconnect()
-  }, [])
+    return () => {
+      clearTimeout(timeoutId)
+      observer.disconnect()
+    }
+  }, [pathname])
 
   return (
-    <section ref={sectionRef} className="bg-zinc-100 px-4 py-20 text-zinc-950 sm:px-6 lg:px-8">
+    <section ref={sectionRef} className="bg-zinc-950 bg-texture px-4 py-20 text-white sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div
           className={`mx-auto max-w-3xl text-center transition-all duration-1000 ease-out ${
@@ -37,7 +45,7 @@ export function ServicesRevealSection() {
           }`}
         >
           
-          <h2 className="mt-3 font-display text-4xl font-white uppercase leading-none sm:text-[2.8rem]">
+          <h2 className="mt-3 font-display text-4xl text-white uppercase leading-none sm:text-[2.8rem]">
             Our services
           </h2>
         </div>
@@ -47,22 +55,24 @@ export function ServicesRevealSection() {
         <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-5">
           {services.map(({ title, Icon }, index) => (
             <div
-              className={`group relative min-h-[240px] overflow-hidden rounded-[2rem] bg-zinc-200/70 shadow-sm transition-all duration-[1400ms] ease-out ${
+              className={`transition-all duration-1000 ease-out ${
                 isVisible ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0'
               }`}
               key={title}
-              style={{ transitionDelay: `${(index + 1) * 220}ms` }}
-              title={title}
+              style={{ transitionDelay: `${(index + 1) * 150}ms` }}
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-white/60 via-transparent to-zinc-100/60" />
-              <div className="relative flex h-full flex-col items-center justify-center px-4 py-6 text-center">
-                <div className="grid h-24 w-24 place-items-center rounded-full border border-zinc-300/80 bg-white/80 shadow-sm">
-                  <Icon className="h-10 w-10 text-brand-red" strokeWidth={1.8} />
+              <Link
+                to={`/servicios#${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')}`}
+                className="group flex min-h-[220px] cursor-pointer flex-col items-center justify-center border-t-4 border-zinc-800 bg-zinc-900 px-4 py-8 text-center transition-all duration-300 ease-out hover:-translate-y-2 hover:border-brand-red hover:bg-zinc-800/80"
+                title={`Go to ${title} details`}
+              >
+                <div className="mb-4 transition-transform duration-300 ease-out group-hover:scale-110">
+                  <Icon className="h-12 w-12 text-brand-red opacity-90 transition-opacity duration-300 group-hover:opacity-100" strokeWidth={1.5} />
                 </div>
-                <h3 className="mt-5 font-display text-xl font-black uppercase leading-tight text-zinc-950">
+                <h3 className="font-display text-xl font-black uppercase leading-tight text-zinc-300 transition-colors duration-300 group-hover:text-white">
                   {title}
                 </h3>
-              </div>
+              </Link>
             </div>
           ))}
         </div>
